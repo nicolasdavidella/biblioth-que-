@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${titrePage})}"></head>
+<body>
+<header th:replace="~{fragments/layout :: nav('emprunts')}"></header>
+<main class="page">
+    <div class="titre-page">
+        <h1 th:text="${titrePage}">Emprunts en cours</h1>
+        <a class="bouton" th:href="@{/emprunts/nouveau}">Enregistrer un emprunt</a>
+    </div>
+
+    <div th:replace="~{fragments/layout :: messages}"></div>
+
+    <p class="sous-navigation">
+        <a th:href="@{/emprunts}" th:classappend="${!historique} ? 'actif'">En cours</a>
+        <a th:href="@{/emprunts/historique}" th:classappend="${historique} ? 'actif'">Historique</a>
+    </p>
+
+    <p class="vide" th:if="${#lists.isEmpty(emprunts) and !historique}">Aucun livre n'est emprunté en ce moment.</p>
+    <p class="vide" th:if="${#lists.isEmpty(emprunts) and historique}">Aucun emprunt n'a encore été enregistré.</p>
+
+    <div class="defilement" th:unless="${#lists.isEmpty(emprunts)}">
+        <table class="tableau">
+            <thead>
+            <tr>
+                <th>Livre</th><th>Membre</th><th>Emprunté le</th><th>Retour prévu le</th>
+                <th th:if="${historique}">Rendu le</th><th>Statut</th><th></th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="e : ${emprunts}" th:classappend="${e.enRetard} ? 'sorti' : (${e.rendu} ? 'rendu' : 'dispo')">
+                <td class="titre" th:text="${e.livre.titre}">Titre</td>
+                <td th:text="${e.membre.nom}">Membre</td>
+                <td th:text="${#temporals.format(e.dateEmprunt, 'dd/MM/yyyy')}">01/01/2026</td>
+                <td th:text="${#temporals.format(e.dateRetourPrevue, 'dd/MM/yyyy')}">15/01/2026</td>
+                <td th:if="${historique}"
+                    th:text="${e.rendu} ? ${#temporals.format(e.dateRetourEffective, 'dd/MM/yyyy')} : '–'">–</td>
+                <td th:text="${e.statut}">En cours</td>
+                <td class="actions">
+                    <form th:unless="${e.rendu}" th:action="@{/emprunts/{id}/retour(id=${e.id})}" method="post">
+                        <button type="submit" class="lien">Enregistrer le retour</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>

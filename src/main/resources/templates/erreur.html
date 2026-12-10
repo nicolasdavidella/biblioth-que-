@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Erreur')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: nav('')}"></header>
+<main class="page">
+    <h1>Cette page ne peut pas s'afficher</h1>
+    <p th:text="${message} ?: 'Une erreur est survenue.'">Message</p>
+    <p><a class="bouton" th:href="@{/}">Retour à l'accueil</a></p>
+</main>
+</body>
+</html>

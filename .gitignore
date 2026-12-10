@@ -1,0 +1,22 @@
+target/
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+# Java generated files
+*.class
+
+# OS files
+.DS_Store
+Thumbs.db

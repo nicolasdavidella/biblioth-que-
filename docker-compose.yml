@@ -1,0 +1,9 @@
+services:
+  bibliotheque:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: bibliotheque-app
+    ports:
+      - "8081:8080"
+    restart: unless-stopped

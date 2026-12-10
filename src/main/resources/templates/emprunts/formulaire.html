@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Nouvel emprunt')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: nav('emprunts')}"></header>
+<main class="page page-etroite">
+    <h1>Enregistrer un emprunt</h1>
+
+    <p class="vide" th:if="${#lists.isEmpty(livres)}">
+        Tous les livres sont actuellement empruntés. Enregistrez un retour avant de continuer.
+    </p>
+    <p class="vide" th:if="${#lists.isEmpty(membres)}">
+        Aucun membre n'est inscrit. <a th:href="@{/membres/nouveau}">Inscrire un membre</a>
+    </p>
+
+    <form class="formulaire" th:action="@{/emprunts}" th:object="${empruntForm}" method="post" novalidate>
+        <p class="alerte alerte-erreur" role="alert" th:if="${#fields.hasGlobalErrors()}">
+            <span th:each="err : ${#fields.globalErrors()}" th:text="${err}"></span>
+        </p>
+
+        <div class="champ">
+            <label for="livreId">Livre disponible</label>
+            <select th:field="*{livreId}" th:errorclass="invalide">
+                <option value="">Choisir un livre</option>
+                <option th:each="l : ${livres}" th:value="${l.id}" th:text="${l.titre + ' – ' + l.auteur}"></option>
+            </select>
+            <p class="erreur-champ" th:if="${#fields.hasErrors('livreId')}" th:errors="*{livreId}"></p>
+        </div>
+
+        <div class="champ">
+            <label for="membreId">Membre</label>
+            <select th:field="*{membreId}" th:errorclass="invalide">
+                <option value="">Choisir un membre</option>
+                <option th:each="m : ${membres}" th:value="${m.id}" th:text="${m.nom}"></option>
+            </select>
+            <p class="erreur-champ" th:if="${#fields.hasErrors('membreId')}" th:errors="*{membreId}"></p>
+        </div>
+
+        <div class="champ">
+            <label for="dureeJours">Durée du prêt (en jours)</label>
+            <input type="text" inputmode="numeric" th:field="*{dureeJours}" th:errorclass="invalide">
+            <p class="erreur-champ" th:if="${#fields.hasErrors('dureeJours')}" th:errors="*{dureeJours}"></p>
+        </div>
+
+        <div class="boutons">
+            <button type="submit" class="bouton">Enregistrer l'emprunt</button>
+            <a th:href="@{/emprunts}">Annuler</a>
+        </div>
+    </form>
+</main>
+</body>
+</html>

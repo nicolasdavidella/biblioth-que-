@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Membres')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: nav('membres')}"></header>
+<main class="page">
+    <div class="titre-page">
+        <h1>Membres</h1>
+        <a class="bouton" th:href="@{/membres/nouveau}">Inscrire un membre</a>
+    </div>
+
+    <div th:replace="~{fragments/layout :: messages}"></div>
+
+    <p class="vide" th:if="${#lists.isEmpty(membres)}">Aucun membre inscrit pour l'instant.</p>
+
+    <div class="defilement" th:unless="${#lists.isEmpty(membres)}">
+        <table class="tableau">
+            <thead>
+            <tr><th>Nom</th><th>E-mail</th><th>Inscrit le</th><th></th></tr>
+            </thead>
+            <tbody>
+            <tr th:each="membre : ${membres}">
+                <td class="titre" th:text="${membre.nom}">Nom</td>
+                <td th:text="${membre.email}">email</td>
+                <td th:text="${#temporals.format(membre.dateInscription, 'dd/MM/yyyy')}">01/01/2026</td>
+                <td class="actions">
+                    <a th:href="@{/emprunts/nouveau}">Nouvel emprunt</a>
+                    <a th:href="@{/membres/{id}/modifier(id=${membre.id})}">Modifier</a>
+                    <form th:action="@{/membres/{id}/supprimer(id=${membre.id})}" method="post"
+                          onsubmit="return confirm('Supprimer ce membre ?');">
+                        <button type="submit" class="lien danger">Supprimer</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>

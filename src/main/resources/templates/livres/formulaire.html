@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${titrePage})}"></head>
+<body>
+<header th:replace="~{fragments/layout :: nav('livres')}"></header>
+<main class="page page-etroite">
+    <h1 th:text="${titrePage}">Ajouter un livre</h1>
+
+    <form class="formulaire" th:action="@{${action}}" th:object="${livre}" method="post" novalidate>
+        <div class="champ">
+            <label for="titre">Titre</label>
+            <input type="text" th:field="*{titre}" th:errorclass="invalide">
+            <p class="erreur-champ" th:if="${#fields.hasErrors('titre')}" th:errors="*{titre}"></p>
+        </div>
+
+        <div class="champ">
+            <label for="auteur">Auteur</label>
+            <input type="text" th:field="*{auteur}" th:errorclass="invalide">
+            <p class="erreur-champ" th:if="${#fields.hasErrors('auteur')}" th:errors="*{auteur}"></p>
+        </div>
+
+        <div class="champ">
+            <label for="isbn">ISBN</label>
+            <input type="text" th:field="*{isbn}" th:errorclass="invalide">
+            <p class="erreur-champ" th:if="${#fields.hasErrors('isbn')}" th:errors="*{isbn}"></p>
+        </div>
+
+        <div class="champ">
+            <label for="anneePublication">Année de publication</label>
+            <input type="text" inputmode="numeric" th:field="*{anneePublication}" th:errorclass="invalide">
+            <p class="erreur-champ" th:if="${#fields.hasErrors('anneePublication')}" th:errors="*{anneePublication}"></p>
+        </div>
+
+        <div class="boutons">
+            <button type="submit" class="bouton">Enregistrer</button>
+            <a th:href="@{/livres}">Annuler</a>
+        </div>
+    </form>
+</main>
+</body>
+</html>

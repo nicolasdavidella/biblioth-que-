@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Livres')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: nav('livres')}"></header>
+<main class="page">
+    <div class="titre-page">
+        <h1>Livres</h1>
+        <a class="bouton" th:href="@{/livres/nouveau}">Ajouter un livre</a>
+    </div>
+
+    <div th:replace="~{fragments/layout :: messages}"></div>
+
+    <form class="recherche" th:action="@{/livres}" method="get" role="search">
+        <label for="q">Rechercher par titre ou auteur</label>
+        <input id="q" name="q" type="search" th:value="${q}">
+        <button type="submit" class="bouton">Rechercher</button>
+        <a th:if="${q != null and !q.isBlank()}" th:href="@{/livres}">Effacer la recherche</a>
+    </form>
+
+    <p class="vide" th:if="${#lists.isEmpty(livres) and (q == null or q.isBlank())}">
+        Le catalogue est vide. Ajoutez le premier livre pour commencer.
+    </p>
+    <p class="vide" th:if="${#lists.isEmpty(livres) and q != null and !q.isBlank()}"
+       th:text="'Aucun livre ne correspond à « ' + ${q} + ' ».'"></p>
+
+    <div class="defilement" th:unless="${#lists.isEmpty(livres)}">
+        <table class="tableau">
+            <thead>
+            <tr><th>Titre</th><th>Auteur</th><th>ISBN</th><th>Année</th><th>Statut</th><th></th></tr>
+            </thead>
+            <tbody>
+            <tr th:each="livre : ${livres}" th:classappend="${livre.disponible} ? 'dispo' : 'sorti'">
+                <td class="titre" th:text="${livre.titre}">Titre</td>
+                <td th:text="${livre.auteur}">Auteur</td>
+                <td th:text="${livre.isbn}">ISBN</td>
+                <td th:text="${livre.anneePublication}">2000</td>
+                <td th:text="${livre.disponible} ? 'Disponible' : 'Emprunté'">Disponible</td>
+                <td class="actions">
+                    <a th:if="${livre.disponible}" th:href="@{/emprunts/nouveau(livreId=${livre.id})}">Emprunter</a>
+                    <a th:href="@{/livres/{id}/modifier(id=${livre.id})}">Modifier</a>
+                    <form th:action="@{/livres/{id}/supprimer(id=${livre.id})}" method="post"
+                          onsubmit="return confirm('Supprimer ce livre ?');">
+                        <button type="submit" class="lien danger">Supprimer</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>

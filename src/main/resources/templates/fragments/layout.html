@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(titre)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${titre} + ' – Bibliothèque'">Bibliothèque</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<header class="entete" th:fragment="nav(actif)">
+    <a class="marque" th:href="@{/}">Bibliothèque</a>
+    <nav aria-label="Navigation principale">
+        <a th:href="@{/}" th:classappend="${actif == 'accueil'} ? 'actif'">Accueil</a>
+        <a th:href="@{/livres}" th:classappend="${actif == 'livres'} ? 'actif'">Livres</a>
+        <a th:href="@{/membres}" th:classappend="${actif == 'membres'} ? 'actif'">Membres</a>
+        <a th:href="@{/emprunts}" th:classappend="${actif == 'emprunts'} ? 'actif'">Emprunts</a>
+    </nav>
+</header>
+
+<div th:fragment="messages">
+    <p class="alerte alerte-succes" role="status" th:if="${succes}" th:text="${succes}"></p>
+    <p class="alerte alerte-erreur" role="alert" th:if="${erreur}" th:text="${erreur}"></p>
+</div>
+
+</body>
+</html>

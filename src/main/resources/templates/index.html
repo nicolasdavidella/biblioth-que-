@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Accueil')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: nav('accueil')}"></header>
+<main class="page">
+    <h1>Ce qui se passe à la bibliothèque</h1>
+
+    <dl class="chiffres">
+        <div>
+            <dt>Livres au catalogue</dt>
+            <dd th:text="${stats.livres()}">0</dd>
+        </div>
+        <div>
+            <dt>Livres disponibles</dt>
+            <dd th:text="${stats.disponibles()}">0</dd>
+        </div>
+        <div>
+            <dt>Membres inscrits</dt>
+            <dd th:text="${stats.membres()}">0</dd>
+        </div>
+        <div>
+            <dt>Emprunts en cours</dt>
+            <dd th:text="${stats.empruntsEnCours()}">0</dd>
+        </div>
+        <div th:classappend="${stats.enRetard() > 0} ? 'alerte-chiffre'">
+            <dt>Retours en retard</dt>
+            <dd th:text="${stats.enRetard()}">0</dd>
+        </div>
+    </dl>
+
+    <section>
+        <h2>Retours attendus depuis trop longtemps</h2>
+        <p class="vide" th:if="${#lists.isEmpty(retards)}">Aucun retard : tous les livres sortis sont dans les délais.</p>
+        <div class="defilement" th:unless="${#lists.isEmpty(retards)}">
+            <table class="tableau">
+                <thead>
+                <tr><th>Livre</th><th>Membre</th><th>Retour prévu le</th><th></th></tr>
+                </thead>
+                <tbody>
+                <tr th:each="e : ${retards}" class="sorti">
+                    <td class="titre" th:text="${e.livre.titre}">Titre</td>
+                    <td th:text="${e.membre.nom}">Membre</td>
+                    <td th:text="${#temporals.format(e.dateRetourPrevue, 'dd/MM/yyyy')}">01/01/2026</td>
+                    <td class="actions">
+                        <form th:action="@{/emprunts/{id}/retour(id=${e.id})}" method="post">
+                            <button type="submit" class="lien">Enregistrer le retour</button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <p class="raccourcis">
+        <a class="bouton" th:href="@{/emprunts/nouveau}">Enregistrer un emprunt</a>
+        <a class="bouton bouton-secondaire" th:href="@{/livres/nouveau}">Ajouter un livre</a>
+    </p>
+</main>
+</body>
+</html>
