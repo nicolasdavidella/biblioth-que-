@@ -42,13 +42,13 @@ jobs:
           file: ./Dockerfile
           push: false
           load: true
-          tags: ghcr.io/${{ steps.repo.outputs.name }}/bibliotheque:sha-${{ github.sha }}
+          tags: ghcr.io/${{ steps.repo.outputs.name }}:sha-${{ github.sha }}
 
       # 6. Analyser l'image avec Trivy
       - name: Trivy security scan
         uses: aquasecurity/trivy-action@master
         with:
-          image-ref: ghcr.io/${{ steps.repo.outputs.name }}/bibliotheque:sha-${{ github.sha }}
+          image-ref: ghcr.io/${{ steps.repo.outputs.name }}:sha-${{ github.sha }}
           format: table
           exit-code: "1"
           severity: CRITICAL
@@ -62,5 +62,5 @@ jobs:
           file: ./Dockerfile
           push: true
           tags: |
-            ghcr.io/${{ steps.repo.outputs.name }}/bibliotheque:sha-${{ github.sha }}
-            ghcr.io/${{ steps.repo.outputs.name }}/bibliotheque:latest
+            ghcr.io/${{ steps.repo.outputs.name }}:sha-${{ github.sha }}
+            ghcr.io/${{ steps.repo.outputs.name }}:latest
